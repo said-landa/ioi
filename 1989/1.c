@@ -5,9 +5,10 @@ bool aimReached(char *arr, int len, int numAs) {
     int AsFound = 0;
 
     for (size_t i = 0; i < len - 1; i++) {
-        if (arr[i] == 'A') {
-            AsFound++;
-        } else if (AsFound < numAs)
+        if (AsFound > numAs) return true;
+        if (arr[i] == 'B' && AsFound < numAs) return false;
+        if (arr[i] == 'A') AsFound++;
+        
     }
     return true;
 }
